@@ -5,6 +5,7 @@ import { MemberActions } from "./MemberActions";
 import { ResendEmail } from "./ResendEmail";
 import { DuesManager } from "./DuesManager";
 import { Statement } from "./Statement";
+import { RecordContribution } from "../../contributions/RecordContribution";
 import { PrintHeader } from "@/components/PrintHeader";
 
 type MemberDetail = {
@@ -148,6 +149,18 @@ export default async function MemberDetailPage({
             canRemind={m.status === "active"}
             lastRemindedAt={m.duesReminderSentAt ?? null}
           />
+        )}
+
+        {m.role !== "admin" && (
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="font-display text-xl font-semibold">Contributions</h2>
+            <p className="mt-1 mb-4 text-sm text-slate-600">
+              Record a voluntary gift {m.fullName.split(/\s+/)[0]} made in cash
+              or by transfer. It goes on the statement below and counts toward
+              contribution totals.
+            </p>
+            <RecordContribution member={{ id, fullName: m.fullName }} />
+          </div>
         )}
       </div>
 

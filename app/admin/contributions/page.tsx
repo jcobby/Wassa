@@ -16,6 +16,7 @@ import {
 } from "../_components/LedgerFilters";
 import { ReportPanel } from "../_components/ReportPanel";
 import { PrintHeader } from "@/components/PrintHeader";
+import { RecordContribution } from "./RecordContribution";
 
 type Stats = {
   totalRaised: number;
@@ -90,16 +91,20 @@ export default async function ContributionsPage({
   return (
     <div className="max-w-6xl">
       <PrintHeader title="Contributions report" />
-      <h1 className="font-display text-3xl font-semibold print:hidden">
-        Contributions
-      </h1>
-      <p className="mt-2 text-sm text-slate-600 print:hidden">
-        Voluntary gifts made through the public{" "}
-        <Link href="/contribute" className="underline">
-          Contribute
-        </Link>{" "}
-        page — open to members and non-members alike.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-4 print:hidden">
+        <div>
+          <h1 className="font-display text-3xl font-semibold">Contributions</h1>
+          <p className="mt-2 max-w-xl text-sm text-slate-600">
+            Voluntary gifts made through the public{" "}
+            <Link href="/contribute" className="underline">
+              Contribute
+            </Link>{" "}
+            page — open to members and non-members alike — and gifts received
+            in cash or by transfer, recorded here.
+          </p>
+        </div>
+        <RecordContribution />
+      </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
         <Stat
@@ -188,6 +193,14 @@ export default async function ContributionsPage({
                       {r.memberId && (
                         <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-green-800">
                           Member
+                        </span>
+                      )}
+                      {r.manual && (
+                        <span
+                          title="Received in cash or by transfer and recorded by an admin"
+                          className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 print:hidden"
+                        >
+                          Recorded
                         </span>
                       )}
                     </div>

@@ -8,6 +8,7 @@ import {
 } from "@/lib/transactions";
 import { ReceiptCard } from "../../_components/ReceiptCard";
 import { SaveAsPdf } from "@/components/SaveAsPdf";
+import { RemoveContribution } from "./RemoveContribution";
 
 export default async function ContributionReceiptPage({
   params,
@@ -63,6 +64,19 @@ export default async function ContributionReceiptPage({
           </p>
         </div>
       )}
+
+      {c.notes && (
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 print:hidden">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Admin notes
+          </div>
+          <p className="mt-2 whitespace-pre-line text-sm text-slate-700">
+            {c.notes}
+          </p>
+        </div>
+      )}
+
+      {c.manual && <RemoveContribution id={c.id} reference={c.reference} />}
 
       {c.member && (
         <Link

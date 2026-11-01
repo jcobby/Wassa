@@ -62,13 +62,21 @@ export type ContributionView = {
   memberId: string | null;
   reference: string;
   status: TxnStatus;
+  // Paystack's channel code, or the method an admin typed for a hand-recorded
+  // gift ("Cash").
   channel: string | null;
+  // Recorded by an admin (cash, bank transfer, …) rather than given on Paystack.
+  manual: boolean;
+  // The admin's receipt number for a hand-recorded gift.
+  externalReference: string;
   createdAt: string | null;
   completedAt: string | null;
 };
 
 export type ContributionDetail = ContributionView & {
   member: MemberContact | null;
+  // The admin's own notes on a hand-recorded gift.
+  notes: string;
 };
 
 // A payment an admin entered by hand (cash, bank transfer, …).
@@ -264,7 +272,9 @@ export function contributionReceipt(c: ContributionDetail): Receipt {
   const designation = giftDesignation(c);
   const toward = designation ? `, designated for “${designation}”` : "";
   const summary = {
-    success: `Voluntary contribution received and confirmed on ${when}${toward}.`,
+    success: c.manual
+      ? `Voluntary contribution received by the Secretariat on ${when}${toward}, and recorded by an admin.`
+      : `Voluntary contribution received and confirmed on ${when}${toward}.`,
     initialized: `A contribution checkout was opened on ${when} but has not been completed. No money has been received for this transaction.`,
     failed: `This contribution attempt failed on ${when}, and no money was taken.`,
     abandoned: `The contribution checkout was closed without paying. No money was received.`,
@@ -287,6 +297,9 @@ export function contributionReceipt(c: ContributionDetail): Receipt {
   );
   const method = channelLabel(c.channel);
   if (method) rows.push({ label: "Method", value: method });
+  if (c.externalReference) {
+    rows.push({ label: "Receipt no.", value: c.externalReference, mono: true });
+  }
   rows.push({ label: "Reference", value: c.reference, mono: true });
 
   return {
@@ -332,7 +345,9 @@ export function statementLines(t: MemberTransactions): StatementLine[] {
     ...t.contributions.map((c) => ({
       key: `c-${c.id}`,
       date: c.completedAt ?? c.createdAt,
-      description: c.cause ? `Contribution · ${giftDesignation(c)}` : "Contribution",
+      description: `${
+        c.cause ? `Contribution · ${giftDesignation(c)}` : "Contribution"
+      }${c.manual ? " (recorded by admin)" : ""}`,
       amount: c.amount,
       currency: c.currency,
       status: c.status,
