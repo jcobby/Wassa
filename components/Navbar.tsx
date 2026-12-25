@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import { nav, site } from "@/lib/site";
 import { api } from "@/lib/api";
 
+type StudentMe = { id: string; email: string; fullName: string };
+
 type Me = {
   id: string;
   email: string;
@@ -59,12 +61,23 @@ export default function Navbar() {
   const [me, setMe] = useState<Me | null>(null);
   const [confirmOut, setConfirmOut] = useState(false);
 
+  // Students sign in separately from members; only looked up when no member
+  // is signed in.
+  const [student, setStudent] = useState<StudentMe | null>(null);
+
   useEffect(() => {
     let active = true;
     api
       .get<Me>("/auth/me")
       .then((m) => active && setMe(m))
-      .catch(() => active && setMe(null));
+      .catch(() => {
+        if (!active) return;
+        setMe(null);
+        api
+          .get<StudentMe>("/students/me")
+          .then((s) => active && setStudent(s))
+          .catch(() => active && setStudent(null));
+      });
     return () => {
       active = false;
     };
@@ -72,18 +85,25 @@ export default function Navbar() {
 
   const signOut = async () => {
     try {
-      await api.post("/auth/logout");
+      await api.post(me ? "/auth/logout" : "/students/logout");
     } catch {
       // Clear local state regardless of the network result.
     }
     setMe(null);
+    setStudent(null);
     setOpen(false);
     setConfirmOut(false);
     router.push("/");
     router.refresh();
   };
 
-  const dashboardHref = me?.role === "admin" ? "/admin" : "/dashboard";
+  // Whoever is signed in — a member, or failing that a student.
+  const account: { fullName: string; email: string } | null = me ?? student;
+  const dashboardHref = me
+    ? me.role === "admin"
+      ? "/admin"
+      : "/dashboard"
+    : "/students/dashboard";
 
   // Show members-only links only when signed in, and guest-only links only when
   // signed out.
@@ -94,6 +114,7 @@ export default function Navbar() {
           children: item.children.filter((c) => {
             if (GATED_HREFS.has(c.href)) return !!me;
             if (GUEST_ONLY_HREFS.has(c.href)) return !me;
+            if (c.href === "/students/register") return !account;
             return true;
           }),
         }
@@ -197,18 +218,18 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
-          {me ? (
+          {account ? (
             <>
               <Link
                 href={dashboardHref}
-                title={`Signed in as ${me.fullName} — go to your dashboard`}
+                title={`Signed in as ${account.fullName} — go to your dashboard`}
                 className="group flex items-center gap-2.5 rounded-full border border-cream/15 bg-green-900/40 py-1.5 pl-1.5 pr-4 transition-colors hover:border-gold-400/40"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-xs font-bold text-green-950">
-                  {initials(me.fullName)}
+                  {initials(account.fullName)}
                 </span>
                 <span className="text-sm font-medium text-cream/90 transition-colors group-hover:text-gold-400">
-                  {firstName(me.fullName)}
+                  {firstName(account.fullName)}
                 </span>
               </Link>
               <button
@@ -318,18 +339,18 @@ export default function Navbar() {
             </li>
           ))}
           <li className="space-y-2 pt-3">
-            {me ? (
+            {account ? (
               <>
                 <div className="flex items-center gap-3 px-1 pb-2">
                   <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gold-500 text-sm font-bold text-green-950">
-                    {initials(me.fullName)}
+                    {initials(account.fullName)}
                   </span>
                   <div className="min-w-0 leading-tight">
                     <div className="truncate text-sm font-semibold text-cream">
-                      {me.fullName}
+                      {account.fullName}
                     </div>
                     <div className="truncate text-xs text-cream/60">
-                      {me.email}
+                      {account.email}
                     </div>
                   </div>
                 </div>

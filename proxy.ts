@@ -23,9 +23,29 @@ function dashboardFor(token: string | undefined): string {
   }
 }
 
+// Students sign in separately (their own cookie and pages).
+const STUDENT_PROTECTED = ["/students/dashboard"];
+const STUDENT_GUEST_ONLY = ["/students/register", "/students/login"];
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("wpn_token");
+  const studentToken = request.cookies.get("wpn_student");
+
+  if (STUDENT_GUEST_ONLY.some((p) => matches(pathname, p))) {
+    if (studentToken) {
+      return NextResponse.redirect(new URL("/students/dashboard", request.url));
+    }
+    return NextResponse.next();
+  }
+  if (STUDENT_PROTECTED.some((p) => matches(pathname, p))) {
+    if (!studentToken) {
+      const url = new URL("/students/login", request.url);
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
 
   // Already signed in? Don't show the application form again.
   if (GUEST_ONLY_PREFIXES.some((p) => matches(pathname, p))) {
@@ -54,5 +74,8 @@ export const config = {
     "/admin/:path*",
     "/dashboard/:path*",
     "/membership/apply/:path*",
+    "/students/dashboard/:path*",
+    "/students/register/:path*",
+    "/students/login/:path*",
   ],
 };

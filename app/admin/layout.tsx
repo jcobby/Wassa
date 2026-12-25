@@ -6,6 +6,7 @@ const nav = [
   { label: "Dashboard", href: "/admin" },
   { label: "Applications", href: "/admin/applications" },
   { label: "Members", href: "/admin/members" },
+  { label: "Students", href: "/admin/students" },
   { label: "Messages", href: "/admin/messages" },
   { label: "Dues", href: "/admin/dues" },
   { label: "Payments", href: "/admin/payments" },

@@ -195,6 +195,11 @@ export default async function ContributionsPage({
                           Member
                         </span>
                       )}
+                      {r.studentId && (
+                        <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-800">
+                          Student
+                        </span>
+                      )}
                       {r.manual && (
                         <span
                           title="Received in cash or by transfer and recorded by an admin"

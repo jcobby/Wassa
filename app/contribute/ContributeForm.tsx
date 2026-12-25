@@ -39,7 +39,17 @@ function formatAmount(value: number): string {
 // donor to say what the gift is for.
 const OTHER = "Other";
 
-export function ContributeForm({ options }: { options: ContributeOptions }) {
+// A signed-in student: their details prefill the form, and the gift is
+// credited to their student account by the API.
+export type StudentDonor = { fullName: string; email: string; phone: string };
+
+export function ContributeForm({
+  options,
+  student = null,
+}: {
+  options: ContributeOptions;
+  student?: StudentDonor | null;
+}) {
   const symbol = symbolFor(options.currency);
   const causes = options.causes.length
     ? [...options.causes.filter((c) => c.trim().toLowerCase() !== "other"), OTHER]
@@ -54,9 +64,9 @@ export function ContributeForm({ options }: { options: ContributeOptions }) {
   const [cause, setCause] = useState(causes[0] ?? "");
   const isOther = cause === OTHER;
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
+    name: student?.fullName ?? "",
+    email: student?.email ?? "",
+    phone: student?.phone ?? "",
     message: "",
   });
   const [anonymous, setAnonymous] = useState(false);
@@ -143,6 +153,12 @@ export function ContributeForm({ options }: { options: ContributeOptions }) {
       <p className="mt-2 text-sm text-green-900/60">
         Give any amount you wish — one gift, no membership required.
       </p>
+      {student && (
+        <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+          Giving as a student, <strong>{student.fullName}</strong>. This gift
+          will appear on your student dashboard.
+        </div>
+      )}
 
       {/* AMOUNT */}
       <div className="mt-8">

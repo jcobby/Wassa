@@ -77,6 +77,7 @@ export const nav: NavItem[] = [
       { label: "Apply for Membership", href: "/membership/apply" },
       { label: "Continue an Application", href: "/membership/continue" },
       { label: "Dues Payment", href: "/dashboard/dues" },
+      { label: "Student Registration", href: "/students/register" },
     ],
   },
   { label: "Contribute", href: "/contribute", accent: true },

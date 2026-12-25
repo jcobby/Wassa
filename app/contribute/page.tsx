@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 import { ContributeForm, type ContributeOptions } from "./ContributeForm";
+import { getStudent } from "@/lib/studentAuth";
 
 export const metadata: Metadata = {
   title: "Contribute — Wassa Professionals Network",
@@ -56,7 +57,7 @@ const impact = [
 ];
 
 export default async function ContributePage() {
-  const options = await loadOptions();
+  const [options, student] = await Promise.all([loadOptions(), getStudent()]);
 
   return (
     <main className="bg-cream">
@@ -96,7 +97,18 @@ export default async function ContributePage() {
       <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
           <Reveal>
-            <ContributeForm options={options} />
+            <ContributeForm
+              options={options}
+              student={
+                student
+                  ? {
+                      fullName: student.fullName,
+                      email: student.email,
+                      phone: student.phone,
+                    }
+                  : null
+              }
+            />
           </Reveal>
 
           <Reveal delay={120}>

@@ -60,6 +60,8 @@ export type ContributionView = {
   cause: string;
   message: string;
   memberId: string | null;
+  // Set when a signed-in student gave — students are a separate register.
+  studentId: string | null;
   reference: string;
   status: TxnStatus;
   // Paystack's channel code, or the method an admin typed for a hand-recorded
@@ -75,6 +77,12 @@ export type ContributionView = {
 
 export type ContributionDetail = ContributionView & {
   member: MemberContact | null;
+  student: {
+    id: string;
+    fullName: string;
+    email: string;
+    institution: string;
+  } | null;
   // The admin's own notes on a hand-recorded gift.
   notes: string;
 };

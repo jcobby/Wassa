@@ -381,7 +381,13 @@ function LoginContent() {
               </div>
             </div>
 
-            <p className="mt-5 text-center text-xs text-cream/45">
+            <p className="mt-5 text-center text-sm text-cream/70">
+              Registered as a student?{" "}
+              <Link href="/students/login" className="font-semibold text-gold-400 hover:underline">
+                Student sign in
+              </Link>
+            </p>
+            <p className="mt-3 text-center text-xs text-cream/45">
               Trouble signing in?{" "}
               <Link href="/contact" className="text-gold-400 hover:underline">
                 Contact the General Secretary

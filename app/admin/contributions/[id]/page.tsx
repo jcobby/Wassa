@@ -86,6 +86,15 @@ export default async function ContributionReceiptPage({
           View {c.member.fullName}&apos;s full statement &rarr;
         </Link>
       )}
+
+      {c.student && (
+        <Link
+          href={`/admin/students/${c.student.id}`}
+          className="mt-6 inline-flex text-sm font-semibold text-green-800 hover:text-green-700 print:hidden"
+        >
+          Given by student {c.student.fullName} ({c.student.institution}) &rarr;
+        </Link>
+      )}
     </div>
   );
 }
