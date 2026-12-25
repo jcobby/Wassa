@@ -66,7 +66,7 @@ export default function StudentRegisterPage() {
           <RegisterForm />
 
           <div className="flex h-full flex-col gap-6">
-            <div className="rounded-3xl border border-green-900/10 bg-linear-to-br from-green-800 to-green-950 p-8 texture-grain">
+            <div className="rounded-3xl border border-green-900/10 bg-linear-to-br from-green-800 to-green-950 p-8">
               <h3 className="font-display text-xl font-semibold text-cream">
                 What student registration means
               </h3>

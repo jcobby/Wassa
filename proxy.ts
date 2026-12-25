@@ -25,7 +25,10 @@ function dashboardFor(token: string | undefined): string {
 
 // Students sign in separately (their own cookie and pages).
 const STUDENT_PROTECTED = ["/students/dashboard"];
-const STUDENT_GUEST_ONLY = ["/students/register", "/students/login"];
+// Not /students/login: the cookie can outlive the account (suspended, expired),
+// and the dashboard sends such a student to sign in — redirecting them back
+// from there would loop. The sign-in page checks the session itself instead.
+const STUDENT_GUEST_ONLY = ["/students/register"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -76,6 +79,5 @@ export const config = {
     "/membership/apply/:path*",
     "/students/dashboard/:path*",
     "/students/register/:path*",
-    "/students/login/:path*",
   ],
 };
