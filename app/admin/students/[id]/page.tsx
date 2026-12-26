@@ -16,6 +16,10 @@ type StudentDetail = {
   levelOfStudy: string;
   expectedCompletionYear: number | null;
   hometown: string;
+  fathersHometown: string;
+  mothersHometown: string;
+  nativity: string;
+  aspirations: string;
   status: "active" | "suspended";
   emailVerified: boolean;
   registeredAt: string;
@@ -46,7 +50,10 @@ export default async function StudentDetailPage({
     ["Programme", s.programme],
     ["Level / Year", s.levelOfStudy],
     ["Expected completion", s.expectedCompletionYear ? String(s.expectedCompletionYear) : "—"],
+    ["Nativity", s.nativity || "—"],
     ["Hometown", s.hometown || "—"],
+    ["Father's hometown", s.fathersHometown || "—"],
+    ["Mother's hometown", s.mothersHometown || "—"],
     ["Registered", formatDate(s.registeredAt)],
     ["Last sign-in", formatDateTime(s.lastLoginAt)],
   ];
@@ -77,6 +84,13 @@ export default async function StudentDetailPage({
             </div>
           ))}
         </dl>
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Aspirations</div>
+        <p className="mt-2 whitespace-pre-line text-sm text-slate-800">
+          {s.aspirations || "— (registered before this was asked)"}
+        </p>
       </div>
 
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white">

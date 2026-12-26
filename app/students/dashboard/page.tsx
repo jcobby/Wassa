@@ -58,6 +58,9 @@ export default async function StudentDashboard() {
               {me.expectedCompletionYear && (
                 <div><span className="text-green-900/55">Completing:</span> {me.expectedCompletionYear}</div>
               )}
+              {me.nativity && (
+                <div><span className="text-green-900/55">Nativity:</span> {me.nativity}</div>
+              )}
               <div><span className="text-green-900/55">Registered:</span> {formatDate(me.registeredAt)}</div>
             </div>
             <div className="mt-5">

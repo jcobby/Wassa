@@ -15,6 +15,10 @@ export type Student = {
   levelOfStudy: string;
   expectedCompletionYear: number | null;
   hometown: string;
+  fathersHometown: string;
+  mothersHometown: string;
+  nativity: string;
+  aspirations: string;
   status: "active" | "suspended";
   registeredAt: string;
 };

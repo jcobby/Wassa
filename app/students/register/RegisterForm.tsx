@@ -20,6 +20,10 @@ const EMPTY = {
   levelOfStudy: "",
   expectedCompletionYear: "",
   hometown: "",
+  fathersHometown: "",
+  mothersHometown: "",
+  nativity: "",
+  aspirations: "",
 };
 
 const field =
@@ -32,7 +36,7 @@ export function RegisterForm() {
   const [done, setDone] = useState<RegisterResponse | null>(null);
 
   const set = (k: keyof typeof EMPTY) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => setForm({ ...form, [k]: e.target.value });
 
   const submit = async (e: React.FormEvent) => {
@@ -48,6 +52,14 @@ export function RegisterForm() {
     if (form.programme.trim().length < 2)
       return setError("Enter your programme or course of study.");
     if (!form.levelOfStudy.trim()) return setError("Enter your level or year of study.");
+    if (form.nativity.trim().length < 2)
+      return setError("Enter your nativity — the town or traditional area you are a native of.");
+    if (form.fathersHometown.trim().length < 2)
+      return setError("Enter your father's hometown.");
+    if (form.mothersHometown.trim().length < 2)
+      return setError("Enter your mother's hometown.");
+    if (form.aspirations.trim().length < 10)
+      return setError("Tell us a little about your aspirations (at least a sentence).");
 
     const year = form.expectedCompletionYear.trim()
       ? Number(form.expectedCompletionYear)
@@ -67,6 +79,10 @@ export function RegisterForm() {
         levelOfStudy: form.levelOfStudy.trim(),
         expectedCompletionYear: year,
         hometown: form.hometown.trim(),
+        fathersHometown: form.fathersHometown.trim(),
+        mothersHometown: form.mothersHometown.trim(),
+        nativity: form.nativity.trim(),
+        aspirations: form.aspirations.trim(),
       });
       setDone(out);
     } catch (err) {
@@ -164,9 +180,33 @@ export function RegisterForm() {
           <label className="mb-1.5 block text-sm font-medium text-green-900">Expected Completion Year</label>
           <input type="number" inputMode="numeric" className={field} placeholder="e.g. 2028" value={form.expectedCompletionYear} onChange={set("expectedCompletionYear")} />
         </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-green-900">Nativity *</label>
+          <input className={field} placeholder="e.g. Wassa Amenfi" value={form.nativity} onChange={set("nativity")} />
+          <p className="mt-1 text-xs text-green-900/55">The town or traditional area you are a native of.</p>
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-green-900">Your Hometown (optional)</label>
+          <input className={field} placeholder="Your hometown" value={form.hometown} onChange={set("hometown")} />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-green-900">Father&apos;s Hometown *</label>
+          <input className={field} placeholder="Your father's hometown" value={form.fathersHometown} onChange={set("fathersHometown")} />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-green-900">Mother&apos;s Hometown *</label>
+          <input className={field} placeholder="Your mother's hometown" value={form.mothersHometown} onChange={set("mothersHometown")} />
+        </div>
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium text-green-900">Hometown (optional)</label>
-          <input className={field} placeholder="Your hometown in Wassa" value={form.hometown} onChange={set("hometown")} />
+          <label className="mb-1.5 block text-sm font-medium text-green-900">Your Aspirations *</label>
+          <textarea
+            rows={4}
+            maxLength={2000}
+            className={`${field} resize-none`}
+            placeholder="What do you hope to achieve in your studies and career, and how would you like to contribute to Wassa?"
+            value={form.aspirations}
+            onChange={set("aspirations")}
+          />
         </div>
       </div>
 

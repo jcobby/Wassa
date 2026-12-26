@@ -11,6 +11,7 @@ type StudentRow = {
   institution: string;
   programme: string;
   levelOfStudy: string;
+  nativity: string;
   status: "active" | "suspended";
   emailVerified: boolean;
   registeredAt: string;
@@ -129,6 +130,7 @@ export default async function StudentsPage({
                       {s.fullName}
                     </Link>
                     <div className="text-xs text-slate-500">{s.email}</div>
+                    {s.nativity && <div className="text-xs text-slate-500">Native of {s.nativity}</div>}
                   </td>
                   <td className="px-5 py-3 text-slate-700">
                     {s.institution}
