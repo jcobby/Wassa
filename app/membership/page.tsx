@@ -41,20 +41,22 @@ const professionalCriteria = [
   "Has demonstrated expertise through not less than five (5) years of sustained practice in a defined field.",
 ];
 
+// Keep in alphabetical order.
 const qualifyingFields = [
+  "Agriculture",
+  "Architecture",
+  "Banking",
+  "Business",
+  "Education",
+  "Engineering",
+  "Finance",
+  "Information Technology",
   "Law",
   "Medicine",
   "Nursing",
-  "Engineering",
-  "Agriculture",
-  "Education",
-  "Finance",
-  "Business",
-  "Architecture",
-  "Social Work",
-  "Information Technology",
-  "The Arts",
   "Public Administration",
+  "Social Work",
+  "The Arts",
 ];
 
 const admissionSteps = (fees: FeeDisplay) => [
